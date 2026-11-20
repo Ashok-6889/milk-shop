@@ -7,11 +7,11 @@
 6 silly config load:file:/usr/lib/nodejs22/etc/npmrc
 7 verbose title npm run build
 8 verbose argv "run" "build"
-9 verbose logfile logs-max:10 dir:/root/.npm/_logs/2026-11-19T19_40_18_121Z-
-10 verbose logfile /root/.npm/_logs/2026-11-19T19_40_18_121Z-debug-0.log
+9 verbose logfile logs-max:10 dir:/root/.npm/_logs/2026-11-20T11_16_25_188Z-
+10 verbose logfile /root/.npm/_logs/2026-11-20T11_16_25_188Z-debug-0.log
 11 silly logfile start cleaning logs, removing 1 files
 12 silly logfile done cleaning log files
-13 verbose cwd /root/milk-shop/frontend/src/app
+13 verbose cwd /root/milk-shop/frontend
 14 verbose os Linux 6.1.190-237.442.amzn2023.x86_64
 15 verbose node v22.23.5
 16 verbose npm  v10.9.9

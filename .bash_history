@@ -332,3 +332,185 @@ grep -nE "useState|date.*return|setDate|new Date" src/app/dashboard/page.tsx
 npm run build
 cd /root/milk-shop/frontend
 npm run start -- --hostname 0.0.0.0
+cd /root/milk-shop/frontend
+sed -n '1,180p' src/app/dashboard/page.tsx
+sed -n '181,380p' src/app/dashboard/page.tsx
+cd /root/milk-shop/frontend
+cp src/app/dashboard/page.tsx /tmp/dashboard-backup.tsx
+cd /root/milk-shop/frontend
+python3 <<'PY'
+from pathlib import Path
+
+p = Path("src/app/dashboard/page.tsx")
+s = p.read_text()
+
+old = """  const [date, setDate] = useState('')
+"""
+new = """  const [date, setDate] = useState('')
+  const [openingQty, setOpeningQty] = useState<Record<number, string>>({})
+  const [savingOpening, setSavingOpening] = useState(false)
+  const [openingMessage, setOpeningMessage] = useState('')
+"""
+assert old in s, "Date state location not found"
+s = s.replace(old, new, 1)
+
+old = """      setMilks(milkData)
+
+      const rows = milkData.map((milk) => {
+"""
+new = """      setMilks(milkData)
+
+      const openingInputs: Record<number, string> = {}
+      for (const milk of milkData) {
+        const existing = openingData.find(
+          (x) => x.milk_type_id === milk.id
+        )
+        openingInputs[milk.id] =
+          existing ? String(existing.qty) : ''
+      }
+      setOpeningQty(openingInputs)
+
+      const rows = milkData.map((milk) => {
+"""
+assert old in s, "Milk data location not found"
+s = s.replace(old, new, 1)
+
+old = """  useEffect(() => {
+    const d = new Date()
+"""
+new = """  async function saveOpeningStock() {
+    if (!date) return
+
+    const entries = milks
+      .filter((milk) => openingQty[milk.id] !== undefined &&
+        openingQty[milk.id].trim() !== '')
+      .map((milk) => ({
+        business_date: date,
+        milk_type_id: milk.id,
+        qty: Number(openingQty[milk.id]),
+      }))
+
+    if (entries.length === 0) {
+      setOpeningMessage('Enter at least one milk quantity.')
+      return
+    }
+
+    if (entries.some((entry) =>
+      !Number.isFinite(entry.qty) || entry.qty < 0
+    )) {
+      setOpeningMessage('Enter valid quantities. Negative values are not allowed.')
+      return
+    }
+
+    setSavingOpening(true)
+    setOpeningMessage('')
+    setError('')
+
+    try {
+      const { data: authData, error: authError } =
+        await supabase.auth.getUser()
+
+      if (authError) throw authError
+      if (!authData.user) throw new Error('Please login again.')
+
+      const { error: saveError } = await supabase
+        .from('daily_opening_stock')
+        .upsert(entries, {
+          onConflict: 'business_date,milk_type_id',
+        })
+
+      if (saveError) throw saveError
+
+      setOpeningMessage('Opening stock saved successfully.')
+      await loadDashboard()
+    } catch (err) {
+      setOpeningMessage(
+        err instanceof Error ? err.message : 'Unable to save opening stock.'
+      )
+    } finally {
+      setSavingOpening(false)
+    }
+  }
+
+  useEffect(() => {
+    const d = new Date()
+"""
+assert old in s, "Effect location not found"
+s = s.replace(old, new, 1)
+
+old = """        ) : (
+          <>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-2">
+"""
+new = """        ) : (
+          <>
+            <section className="mt-6 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <h2 className="text-lg font-bold">Opening Stock Entry</h2>
+              <p className="mt-1 text-sm text-slate-500">
+                Enter starting milk quantity for {date}.
+              </p>
+
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {milks.map((milk) => (
+                  <label key={milk.id} className="block">
+                    <span className="mb-1 block text-sm font-medium">
+                      {milk.name} (Litres)
+                    </span>
+                    <input
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      value={openingQty[milk.id] ?? ''}
+                      onChange={(e) => {
+                        setOpeningQty((current) => ({
+                          ...current,
+                          [milk.id]: e.target.value,
+                        }))
+                        setOpeningMessage('')
+                      }}
+                      placeholder="Enter litres"
+                      className="w-full rounded-lg border border-slate-300 px-3 py-2"
+                    />
+                  </label>
+                ))}
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={saveOpeningStock}
+                  disabled={savingOpening || milks.length === 0}
+                  className="rounded-lg bg-green-800 px-5 py-2 font-semibold text-white hover:bg-green-900 disabled:opacity-50"
+                >
+                  {savingOpening ? 'Saving...' : 'Save Opening Stock'}
+                </button>
+                {openingMessage && (
+                  <p className="text-sm text-slate-600">{openingMessage}</p>
+                )}
+              </div>
+            </section>
+
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-2">
+"""
+assert old in s, "Dashboard content location not found"
+s = s.replace(old, new, 1)
+
+p.write_text(s)
+print("Opening Stock form added successfully.")
+PY
+
+npm run build
+cd /root/milk-shop/frontend
+npm run start -- --hostname 0.0.0.0
+ps aux | grep '[n]ext-server'
+ps aux | grep -E 'next-server|next start' | grep -v grep
+kill 44844
+ps aux | grep '[n]ext-server'
+cd /root/milk-shop/frontend
+npm run start -- --hostname 0.0.0.0
+git status
+git add .
+git status
+git add .
+git commit -m "updating"
+git push -u origin main
