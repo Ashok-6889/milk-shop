@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
-import { supabase } from '@/lib/supabase'
+import { adminSupabase, customerSupabase } from '@/lib/supabase'
 
 type LoginMode = 'customer' | 'admin'
 
@@ -13,6 +13,10 @@ export default function LoginPage() {
   const [mobile, setMobile] = useState('')
   const [otp, setOtp] = useState('')
   const [otpSent, setOtpSent] = useState(false)
+  const [customerName, setCustomerName] = useState('')
+  const [customerEmail, setCustomerEmail] = useState('')
+  const [customerPassword, setCustomerPassword] = useState('')
+  const [customerSignup, setCustomerSignup] = useState(false)
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -34,92 +38,75 @@ export default function LoginPage() {
 
   async function handleCustomerSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-
-    if (!otpSent) {
-      await sendOtp()
-    } else {
-      await verifyOtp()
-    }
-  }
-
-  async function sendOtp() {
-    if (!/^[6-9]\d{9}$/.test(mobile.trim())) {
-      showMessage('Enter a valid 10-digit Indian mobile number.')
-      return
-    }
-
     setLoading(true)
     setMessage('')
 
     try {
-      const fullPhone = `+91${mobile.trim()}`
+      if (customerSignup) {
+        if (!customerName.trim()) {
+          throw new Error('Please enter your name.')
+        }
 
-      const { error } = await supabase.auth.signInWithOtp({
-        phone: fullPhone,
-        options: {
-          shouldCreateUser: false,
-        },
-      })
+        const { data, error } = await customerSupabase.auth.signUp({
+          email: customerEmail.trim(),
+          password: customerPassword,
+          options: {
+            data: { full_name: customerName.trim() },
+          },
+        })
 
-      if (error) throw error
+        if (error) throw error
 
-      setOtpSent(true)
-      showMessage('OTP sent successfully. Please check your mobile.', 'success')
-    } catch (err) {
-      showMessage(
-        err instanceof Error ? err.message : 'Unable to send OTP.'
-      )
-    } finally {
-      setLoading(false)
-    }
-  }
+        if (data.session && data.user) {
+          await customerSupabase.from('profiles').update({
+            full_name: customerName.trim(),
+          }).eq('id', data.user.id)
 
-  async function verifyOtp() {
-    if (!/^\d{6}$/.test(otp.trim())) {
-      showMessage('Enter the valid 6-digit OTP.')
-      return
-    }
+          router.replace('/customer')
+        } else {
+          showMessage(
+            'Account created. Please verify your email using the link sent to your inbox.',
+            'success'
+          )
+        }
+      } else {
+        const { data, error } = await customerSupabase.auth.signInWithPassword({
+          email: customerEmail.trim(),
+          password: customerPassword,
+        })
 
-    setLoading(true)
-    setMessage('')
+        if (error) throw error
+        if (!data.user) throw new Error('Login failed.')
 
-    try {
-      const fullPhone = `+91${mobile.trim()}`
+        const { data: profile, error: profileError } = await customerSupabase
+          .from('profiles')
+          .select('role')
+          .eq('id', data.user.id)
+          .maybeSingle()
 
-      const { data, error } = await supabase.auth.verifyOtp({
-        phone: fullPhone,
-        token: otp.trim(),
-        type: 'sms',
-      })
+        if (profileError || !profile) {
+          await customerSupabase.auth.signOut()
+          throw new Error('Customer profile not found. Please contact the shop admin.')
+        }
 
-      if (error) throw error
-      if (!data.user) throw new Error('Unable to verify customer account.')
+        if (profile.role !== 'customer') {
+          await customerSupabase.auth.signOut()
+          throw new Error('This account is not a customer account. Please use the correct login.')
+        }
 
-      const { data: profile, error: profileError } = await supabase
-        .from('profiles')
-        .select('role')
-        .eq('id', data.user.id)
-        .maybeSingle()
-
-      if (profileError || !profile) {
-        await supabase.auth.signOut()
-        throw new Error(
-          'Customer profile not found. Please contact the shop admin to register your account.'
-        )
+        router.replace('/customer')
       }
-
-      if (profile.role !== 'customer') {
-        await supabase.auth.signOut()
-        throw new Error(
-          'This account is not a customer account. Please use the correct login.'
-        )
-      }
-
-      router.replace('/customer')
     } catch (err) {
-      showMessage(
-        err instanceof Error ? err.message : 'OTP verification failed.'
-      )
+      const errorMessage = err instanceof Error ? err.message : ''
+
+      if (
+        customerSignup &&
+        /already registered|already been registered|user already exists/i.test(errorMessage)
+      ) {
+        showMessage('This email is already registered. Please login instead.')
+      } else {
+        showMessage(errorMessage || 'Unable to continue.')
+      }
     } finally {
       setLoading(false)
     }
@@ -132,7 +119,7 @@ export default function LoginPage() {
     setMessage('')
 
     try {
-      const { data, error } = await supabase.auth.signInWithPassword({
+      const { data, error } = await adminSupabase.auth.signInWithPassword({
         email: email.trim(),
         password,
       })
@@ -140,19 +127,19 @@ export default function LoginPage() {
       if (error) throw error
       if (!data.user) throw new Error('Login failed.')
 
-      const { data: profile, error: profileError } = await supabase
+      const { data: profile, error: profileError } = await adminSupabase
         .from('profiles')
         .select('role')
         .eq('id', data.user.id)
         .maybeSingle()
 
       if (profileError || !profile) {
-        await supabase.auth.signOut()
+        await adminSupabase.auth.signOut()
         throw new Error('User profile not found. Admin access denied.')
       }
 
       if (profile.role !== 'admin') {
-        await supabase.auth.signOut()
+        await adminSupabase.auth.signOut()
         throw new Error('Admin access only. This account is not an admin.')
       }
 
@@ -182,116 +169,18 @@ export default function LoginPage() {
           <div className="brand-mark">🥛 SMART MILK SHOP</div>
 
           <div className="visual-heading">
-            <h1>Freshness begins at our farm.</h1>
-            <p>Fresh milk, honest service, every single day.</p>
+            <h1>Pure Milk. Pure Trust.</h1>
+            <p>Fresh from Our Dairy, Delivered to Your Doorstep.</p>
           </div>
 
           
           <div className="farm-scene">
-            <svg
-              className="farm-svg"
-              viewBox="0 0 760 440"
-              role="img"
-              aria-label="Two glasses filled with fresh milk"
-            >
-              <defs>
-                <linearGradient id="milkBackground" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#f5fbf2" />
-                  <stop offset="100%" stopColor="#e2f0df" />
-                </linearGradient>
-                <linearGradient id="glassReflection" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#ffffff" stopOpacity=".2" />
-                  <stop offset="50%" stopColor="#ffffff" stopOpacity=".8" />
-                  <stop offset="100%" stopColor="#ffffff" stopOpacity=".2" />
-                </linearGradient>
-              </defs>
-
-              <rect width="760" height="440" rx="28" fill="url(#milkBackground)" />
-
-              <ellipse cx="370" cy="375" rx="245" ry="24" fill="#9dbb99" opacity=".22" />
-
-              {/* Tall glass */}
-              <g className="milk-glass-left">
-                <ellipse cx="260" cy="350" rx="82" ry="13" fill="#b5cfca" opacity=".35" />
-
-                <path
-                  d="M175 105 L345 105 L325 344 Q260 365 195 344 Z"
-                  fill="url(#glassReflection)"
-                  stroke="#91ada9"
-                  strokeWidth="5"
-                />
-
-                <path
-                  d="M182 190 Q260 181 338 190 L322 337 Q260 352 198 337 Z"
-                  fill="#fffef5"
-                />
-
-                <path
-                  d="M175 105 Q260 119 345 105"
-                  fill="none"
-                  stroke="#779b96"
-                  strokeWidth="6"
-                />
-
-                <path
-                  d="M190 130 L201 315"
-                  stroke="#ffffff"
-                  strokeWidth="9"
-                  strokeLinecap="round"
-                  opacity=".8"
-                />
-
-                <path
-                  d="M320 140 L311 300"
-                  stroke="#ffffff"
-                  strokeWidth="5"
-                  strokeLinecap="round"
-                  opacity=".45"
-                />
-              </g>
-
-              {/* Short glass */}
-              <g className="milk-glass-right">
-                <ellipse cx="493" cy="354" rx="79" ry="12" fill="#b5cfca" opacity=".35" />
-
-                <path
-                  d="M410 200 L576 200 L558 345 Q493 366 428 345 Z"
-                  fill="url(#glassReflection)"
-                  stroke="#91ada9"
-                  strokeWidth="5"
-                />
-
-                <path
-                  d="M417 263 Q493 253 569 263 L555 338 Q493 352 431 338 Z"
-                  fill="#fffef5"
-                />
-
-                <path
-                  d="M410 200 Q493 214 576 200"
-                  fill="none"
-                  stroke="#779b96"
-                  strokeWidth="6"
-                />
-
-                <path
-                  d="M425 220 L435 320"
-                  stroke="#ffffff"
-                  strokeWidth="9"
-                  strokeLinecap="round"
-                  opacity=".8"
-                />
-
-                <path
-                  d="M552 230 L546 316"
-                  stroke="#ffffff"
-                  strokeWidth="5"
-                  strokeLinecap="round"
-                  opacity=".45"
-                />
-              </g>
-            </svg>
+            <img
+              className="farm-image"
+              src="/farm-milk-login.webp"
+              alt="Fresh milk from a dairy farm"
+            />
           </div>
-
 
           <div className="farm-footer">
             <span>🌱 Farm fresh</span>
@@ -328,55 +217,64 @@ export default function LoginPage() {
 
             {mode === 'customer' ? (
               <form onSubmit={handleCustomerSubmit}>
-                {!otpSent ? (
+                {customerSignup && (
                   <>
-                    <label htmlFor="mobile">Mobile number</label>
-                    <div className="phone-field">
-                      <span>+91</span>
-                      <input
-                        id="mobile"
-                        type="tel"
-                        inputMode="numeric"
-                        maxLength={10}
-                        autoComplete="tel-national"
-                        placeholder="Enter 10-digit mobile number"
-                        value={mobile}
-                        onChange={(e) => setMobile(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                        required
-                      />
-                    </div>
-                    <button className="submit-button" type="submit" disabled={loading}>
-                      {loading ? 'Sending OTP...' : 'Send OTP'}
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <p className="otp-destination">
-                      OTP sent to +91 {mobile}
-                    </p>
-                    <label htmlFor="otp">Enter 6-digit OTP</label>
+                    <label htmlFor="customerName">Full name</label>
                     <input
-                      id="otp"
+                      id="customerName"
                       type="text"
-                      inputMode="numeric"
-                      autoComplete="one-time-code"
-                      maxLength={6}
-                      placeholder="Enter OTP"
-                      value={otp}
-                      onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                      placeholder="Enter your full name"
+                      value={customerName}
+                      onChange={(e) => setCustomerName(e.target.value)}
                       required
                     />
-                    <button className="submit-button" type="submit" disabled={loading}>
-                      {loading ? 'Verifying...' : 'Verify & Login'}
-                    </button>
-                    <button className="text-button" type="button" onClick={sendOtp} disabled={loading}>
-                      Resend OTP
-                    </button>
-                    <button className="text-button" type="button" onClick={changeMobile} disabled={loading}>
-                      Change mobile number
-                    </button>
                   </>
                 )}
+
+                <label htmlFor="customerEmail">Email address</label>
+                <input
+                  id="customerEmail"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="Enter your email"
+                  value={customerEmail}
+                  onChange={(e) => setCustomerEmail(e.target.value)}
+                  required
+                />
+
+                <label htmlFor="customerPassword">Password</label>
+                <input
+                  id="customerPassword"
+                  type="password"
+                  autoComplete={customerSignup ? 'new-password' : 'current-password'}
+                  placeholder="Enter password"
+                  minLength={6}
+                  value={customerPassword}
+                  onChange={(e) => setCustomerPassword(e.target.value)}
+                  required
+                />
+
+                <button className="submit-button" type="submit" disabled={loading}>
+                  {loading
+                    ? 'Please wait...'
+                    : customerSignup
+                      ? 'Create Customer Account'
+                      : 'Login as Customer'}
+                </button>
+
+                <button
+                  className="text-button"
+                  type="button"
+                  onClick={() => {
+                    setCustomerSignup(!customerSignup)
+                    setMessage('')
+                  }}
+                  disabled={loading}
+                >
+                  {customerSignup
+                    ? 'Already have an account? Login'
+                    : 'New customer? Create an account'}
+                </button>
               </form>
             ) : (
               <form onSubmit={handleAdminLogin}>
@@ -488,6 +386,17 @@ export default function LoginPage() {
           display: block;
           width: 100%;
           height: auto;
+        }
+
+
+        .farm-image {
+          display: block;
+          width: 100%;
+          height: auto;
+          aspect-ratio: 3 / 2;
+          object-fit: cover;
+          border-radius: 28px;
+          box-shadow: 0 18px 22px rgba(40, 78, 42, .12);
         }
 
         .milk-glass-left {
