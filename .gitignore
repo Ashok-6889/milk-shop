@@ -1,17 +1,8 @@
-# NPM cache
-**/.npm/
-
-# Dependencies
 node_modules/
-
-# Next.js build files
 .next/
 out/
-
-# Logs
-*.log
-
-# Environment files
 .env
 .env.local
 .env.*.local
+*.log
+**/.npm/
