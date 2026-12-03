@@ -12,7 +12,7 @@
 ~H
 # Command Line History (newest to oldest):
 :wq!
-|2,0,1796331710,,"wq!"
+|2,0,1796332366,,"wq!"
 :q
 |2,0,1795117133,,"q"
 :wq
@@ -29,30 +29,61 @@
 # Debug Line History (newest to oldest):
 
 # Registers:
+""1	LINE	0
+	<<<<<<< HEAD
+|3,1,1,1,1,0,1796332354,"<<<<<<< HEAD"
+"2	LINE	0
+	# NPM cache
+|3,0,2,1,1,0,1796332354,"# NPM cache"
+"3	LINE	0
+	**/.npm/
+|3,0,3,1,1,0,1796332353,"**/.npm/"
+"4	LINE	0
+	
+|3,0,4,1,1,0,1796332353,""
+"5	LINE	0
+	# Dependencies
+|3,0,5,1,1,0,1796332353,"# Dependencies"
+"6	LINE	0
+	node_modules/
+|3,0,6,1,1,0,1796332353,"node_modules/"
+"7	LINE	0
+	
+|3,0,7,1,1,0,1796332353,""
+"8	LINE	0
+	# Next.js build files
+|3,0,8,1,1,0,1796332353,"# Next.js build files"
+"9	LINE	0
+	.next/
+|3,0,9,1,1,0,1796332353,".next/"
 
 # File marks:
-'0  17  11  ~/.gitignore
-|4,48,17,11,1796331710,"~/.gitignore"
-'1  1  1  ~/ashok
-|4,49,1,1,1796326181,"~/ashok"
-'2  367  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,50,367,0,1795118766,"~/milk-shop/frontend/src/app/page.tsx"
-'3  41  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,51,41,0,1795118197,"~/milk-shop/frontend/src/app/page.tsx"
-'4  41  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,52,41,0,1795118197,"~/milk-shop/frontend/src/app/page.tsx"
-'5  225  1  ~/milk-shop/frontend/src/app/page.tsx
-|4,53,225,1,1795117992,"~/milk-shop/frontend/src/app/page.tsx"
-'6  232  1  ~/milk-shop/frontend/src/app/page.tsx
-|4,54,232,1,1795117992,"~/milk-shop/frontend/src/app/page.tsx"
+'0  8  7  ~/.gitignore
+|4,48,8,7,1796332366,"~/.gitignore"
+'1  1  11  ~/.gitignore
+|4,49,1,11,1796331710,"~/.gitignore"
+'2  17  11  ~/.gitignore
+|4,50,17,11,1796331710,"~/.gitignore"
+'3  1  1  ~/ashok
+|4,51,1,1,1796326181,"~/ashok"
+'4  367  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,52,367,0,1795118766,"~/milk-shop/frontend/src/app/page.tsx"
+'5  41  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,53,41,0,1795118197,"~/milk-shop/frontend/src/app/page.tsx"
+'6  41  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,54,41,0,1795118197,"~/milk-shop/frontend/src/app/page.tsx"
 '7  225  1  ~/milk-shop/frontend/src/app/page.tsx
 |4,55,225,1,1795117992,"~/milk-shop/frontend/src/app/page.tsx"
 '8  232  1  ~/milk-shop/frontend/src/app/page.tsx
 |4,56,232,1,1795117992,"~/milk-shop/frontend/src/app/page.tsx"
-'9  367  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,57,367,0,1795117902,"~/milk-shop/frontend/src/app/page.tsx"
+'9  225  1  ~/milk-shop/frontend/src/app/page.tsx
+|4,57,225,1,1795117992,"~/milk-shop/frontend/src/app/page.tsx"
 
 # Jumplist (newest first):
+-'  8  7  ~/.gitignore
+|4,39,8,7,1796332366,"~/.gitignore"
+-'  1  9  ~/.gitignore
+|4,39,1,9,1796332329,"~/.gitignore"
 -'  17  11  ~/.gitignore
 |4,39,17,11,1796331710,"~/.gitignore"
 -'  1  0  ~/.gitignore
@@ -61,6 +92,18 @@
 |4,39,1,1,1796326181,"~/ashok"
 -'  1  1  ~/ashok
 |4,39,1,1,1796326181,"~/ashok"
+-'  1  1  ~/ashok
+|4,39,1,1,1796326181,"~/ashok"
+-'  1  1  ~/ashok
+|4,39,1,1,1796326181,"~/ashok"
+-'  367  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,367,0,1795118766,"~/milk-shop/frontend/src/app/page.tsx"
+-'  367  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,367,0,1795118766,"~/milk-shop/frontend/src/app/page.tsx"
+-'  367  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,367,0,1795118766,"~/milk-shop/frontend/src/app/page.tsx"
+-'  367  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,367,0,1795118766,"~/milk-shop/frontend/src/app/page.tsx"
 -'  367  0  ~/milk-shop/frontend/src/app/page.tsx
 |4,39,367,0,1795118766,"~/milk-shop/frontend/src/app/page.tsx"
 -'  367  0  ~/milk-shop/frontend/src/app/page.tsx
@@ -77,6 +120,22 @@
 |4,39,41,0,1795118751,"~/milk-shop/frontend/src/app/page.tsx"
 -'  41  0  ~/milk-shop/frontend/src/app/page.tsx
 |4,39,41,0,1795118751,"~/milk-shop/frontend/src/app/page.tsx"
+-'  41  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,41,0,1795118751,"~/milk-shop/frontend/src/app/page.tsx"
+-'  41  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,41,0,1795118751,"~/milk-shop/frontend/src/app/page.tsx"
+-'  41  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,41,0,1795118751,"~/milk-shop/frontend/src/app/page.tsx"
+-'  41  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,41,0,1795118751,"~/milk-shop/frontend/src/app/page.tsx"
+-'  41  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,41,0,1795118197,"~/milk-shop/frontend/src/app/page.tsx"
+-'  41  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,41,0,1795118197,"~/milk-shop/frontend/src/app/page.tsx"
+-'  41  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,41,0,1795118197,"~/milk-shop/frontend/src/app/page.tsx"
+-'  41  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,41,0,1795118197,"~/milk-shop/frontend/src/app/page.tsx"
 -'  41  0  ~/milk-shop/frontend/src/app/page.tsx
 |4,39,41,0,1795118197,"~/milk-shop/frontend/src/app/page.tsx"
 -'  41  0  ~/milk-shop/frontend/src/app/page.tsx
@@ -101,6 +160,38 @@
 |4,39,225,1,1795118151,"~/milk-shop/frontend/src/app/page.tsx"
 -'  225  1  ~/milk-shop/frontend/src/app/page.tsx
 |4,39,225,1,1795118151,"~/milk-shop/frontend/src/app/page.tsx"
+-'  225  1  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,225,1,1795118151,"~/milk-shop/frontend/src/app/page.tsx"
+-'  225  1  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,225,1,1795118151,"~/milk-shop/frontend/src/app/page.tsx"
+-'  225  1  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,225,1,1795118151,"~/milk-shop/frontend/src/app/page.tsx"
+-'  225  1  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,225,1,1795118151,"~/milk-shop/frontend/src/app/page.tsx"
+-'  225  1  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,225,1,1795118151,"~/milk-shop/frontend/src/app/page.tsx"
+-'  225  1  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,225,1,1795118151,"~/milk-shop/frontend/src/app/page.tsx"
+-'  225  1  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,225,1,1795118151,"~/milk-shop/frontend/src/app/page.tsx"
+-'  225  1  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,225,1,1795118151,"~/milk-shop/frontend/src/app/page.tsx"
+-'  232  1  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,232,1,1795117992,"~/milk-shop/frontend/src/app/page.tsx"
+-'  232  1  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,232,1,1795117992,"~/milk-shop/frontend/src/app/page.tsx"
+-'  232  1  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,232,1,1795117992,"~/milk-shop/frontend/src/app/page.tsx"
+-'  232  1  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,232,1,1795117992,"~/milk-shop/frontend/src/app/page.tsx"
+-'  232  1  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,232,1,1795117992,"~/milk-shop/frontend/src/app/page.tsx"
+-'  232  1  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,232,1,1795117992,"~/milk-shop/frontend/src/app/page.tsx"
+-'  232  1  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,232,1,1795117992,"~/milk-shop/frontend/src/app/page.tsx"
+-'  232  1  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,232,1,1795117992,"~/milk-shop/frontend/src/app/page.tsx"
 -'  232  1  ~/milk-shop/frontend/src/app/page.tsx
 |4,39,232,1,1795117992,"~/milk-shop/frontend/src/app/page.tsx"
 -'  232  1  ~/milk-shop/frontend/src/app/page.tsx
@@ -142,6 +233,34 @@
 -'  374  0  ~/milk-shop/frontend/src/app/page.tsx
 |4,39,374,0,1795117962,"~/milk-shop/frontend/src/app/page.tsx"
 -'  374  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,374,0,1795117962,"~/milk-shop/frontend/src/app/page.tsx"
+-'  367  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,367,0,1795117962,"~/milk-shop/frontend/src/app/page.tsx"
+-'  374  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,374,0,1795117962,"~/milk-shop/frontend/src/app/page.tsx"
+-'  374  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,374,0,1795117962,"~/milk-shop/frontend/src/app/page.tsx"
+-'  367  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,367,0,1795117962,"~/milk-shop/frontend/src/app/page.tsx"
+-'  374  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,374,0,1795117962,"~/milk-shop/frontend/src/app/page.tsx"
+-'  374  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,374,0,1795117962,"~/milk-shop/frontend/src/app/page.tsx"
+-'  367  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,367,0,1795117962,"~/milk-shop/frontend/src/app/page.tsx"
+-'  374  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,374,0,1795117962,"~/milk-shop/frontend/src/app/page.tsx"
+-'  374  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,374,0,1795117962,"~/milk-shop/frontend/src/app/page.tsx"
+-'  367  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,367,0,1795117962,"~/milk-shop/frontend/src/app/page.tsx"
+-'  374  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,374,0,1795117962,"~/milk-shop/frontend/src/app/page.tsx"
+-'  374  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,374,0,1795117902,"~/milk-shop/frontend/src/app/page.tsx"
+-'  374  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,374,0,1795117902,"~/milk-shop/frontend/src/app/page.tsx"
+-'  374  0  ~/milk-shop/frontend/src/app/page.tsx
 |4,39,374,0,1795117902,"~/milk-shop/frontend/src/app/page.tsx"
 -'  374  0  ~/milk-shop/frontend/src/app/page.tsx
 |4,39,374,0,1795117902,"~/milk-shop/frontend/src/app/page.tsx"
@@ -149,6 +268,10 @@
 |4,39,374,0,1795117902,"~/milk-shop/frontend/src/app/page.tsx"
 -'  374  0  ~/milk-shop/frontend/src/app/page.tsx
 |4,39,374,0,1795117902,"~/milk-shop/frontend/src/app/page.tsx"
+-'  374  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,374,0,1795117902,"~/milk-shop/frontend/src/app/page.tsx"
+-'  374  0  ~/milk-shop/frontend/src/app/page.tsx
+|4,39,374,0,1795117902,"~/milk-shop/frontend/src/app/page.tsx"
 -'  1  0  ~/milk-shop/frontend/src/app/page.tsx
 |4,39,1,0,1795117887,"~/milk-shop/frontend/src/app/page.tsx"
 -'  1  0  ~/milk-shop/frontend/src/app/page.tsx
@@ -157,111 +280,17 @@
 |4,39,1,0,1795117887,"~/milk-shop/frontend/src/app/page.tsx"
 -'  1  0  ~/milk-shop/frontend/src/app/page.tsx
 |4,39,1,0,1795117887,"~/milk-shop/frontend/src/app/page.tsx"
--'  1  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,1,0,1795117887,"~/milk-shop/frontend/src/app/page.tsx"
--'  1  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,1,0,1795117887,"~/milk-shop/frontend/src/app/page.tsx"
--'  1  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,1,0,1795117887,"~/milk-shop/frontend/src/app/page.tsx"
--'  1  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,1,0,1795117887,"~/milk-shop/frontend/src/app/page.tsx"
--'  1  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,1,0,1795117887,"~/milk-shop/frontend/src/app/page.tsx"
--'  1  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,1,0,1795117887,"~/milk-shop/frontend/src/app/page.tsx"
--'  1  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,1,0,1795117887,"~/milk-shop/frontend/src/app/page.tsx"
--'  1  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,1,0,1795117887,"~/milk-shop/frontend/src/app/page.tsx"
--'  1  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,1,0,1795117887,"~/milk-shop/frontend/src/app/page.tsx"
--'  1  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,1,0,1795117887,"~/milk-shop/frontend/src/app/page.tsx"
--'  1  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,1,0,1795117887,"~/milk-shop/frontend/src/app/page.tsx"
--'  1  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,1,0,1795117887,"~/milk-shop/frontend/src/app/page.tsx"
--'  506  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,506,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  133  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,133,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  513  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,513,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  140  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,140,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  506  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,506,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  133  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,133,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  513  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,513,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  140  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,140,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  513  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,513,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  140  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,140,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  506  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,506,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  133  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,133,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  513  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,513,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  140  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,140,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  506  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,506,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  133  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,133,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  513  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,513,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  140  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,140,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  513  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,513,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  140  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,140,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  506  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,506,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  133  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,133,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  513  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,513,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  140  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,140,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  506  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,506,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  133  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,133,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  513  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,513,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  140  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,140,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  513  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,513,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  140  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,140,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  506  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,506,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  133  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,133,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  513  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,513,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  140  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,140,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  506  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,506,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
--'  133  0  ~/milk-shop/frontend/src/app/page.tsx
-|4,39,133,0,1795117208,"~/milk-shop/frontend/src/app/page.tsx"
 
 # History of marks within files (newest to oldest):
 
 > ~/.gitignore
-	*	1796331708	0
-	"	17	11
-	^	17	12
-	.	17	11
-	+	17	11
+	*	1796332363	0
+	"	8	7
+	^	8	8
+	.	8	7
+	+	1	11
+	+	1	13
+	+	8	7
 
 > ~/ashok
 	*	1796326178	0
